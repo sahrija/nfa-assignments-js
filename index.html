@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        @font-face {
+            font-family: BoldPixels;
+            src: url(BoldPixels.ttf);
+        }
+
+        body {
+            font-family: BoldPixels, 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+
+        input,
+        button {
+            font-family: BoldPixels, 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+
+        h2{
+            margin: 0;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 10px;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        #square,
+        #rect,
+        #triangle {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+
+            /* border: 1px solid black; */
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0px 5px 10px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        input {
+            border: 2px solid oklch(0 0 0 / 0.1);
+            padding: 5px;
+            border-radius: 5px;
+
+            &:focus {
+                outline: cornflowerblue 2px;
+                outline-style: solid;
+            }
+        }
+
+        p.result{
+            margin: 0;
+            font-size: 2rem;
+        }
+
+        button {
+            border: none;
+            padding: 5px;
+            color: white;
+            background-color: oklch(0% 0 0 / 0.699);
+            border-radius: 5px;
+        }
+
+
+        .form-control {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        button {
+            cursor: pointer;
+            margin-top: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div id="square">
+            <h2>Luas Persegi</h2>
+            <img src="shape1.png" width="100px" style="image-rendering: pixelated;" alt="">
+            <div class="form-control">
+                <label for="square_x">Sisi</label>
+                <input type="number" id="square_x">
+            </div>
+            <button id="square_btn">Hitung</button>
+            <p id="square_res" class="result">0</p>
+        </div>
+
+        <div id="rect">
+            <h2>Luas Persegi Panjang</h2>
+            <img src="shape2.png" width="100px" style="image-rendering: pixelated;" alt="">
+            <div class="form-control">
+                <label for="rect_x">Panjang</label>
+                <input type="number" id="rect_x">
+            </div>
+            <div class="form-control">
+                <label for="rect_y">Lebar</label>
+                <input type="number" id="rect_y">
+            </div>
+            <button id="rect_btn">Hitung</button>
+            <p id="rect_res" class="result">0</p>
+        </div>
+
+        <div id="triangle">
+            <h2>Luas Segitiga</h2>
+            <img src="shape3.png" width="100px" style="image-rendering: pixelated;" alt="">
+            <div class="form-control">
+                <label for="triangle_x">Alas</label>
+                <input type="number" id="triangle_x">
+            </div>
+            <div class="form-control">
+                <label for="triangle_y">Tinggi</label>
+                <input type="number" id="triangle_y">
+            </div>
+            <button id="triangle_btn">Hitung</button>
+            <p id="triangle_res" class="result">0</p>
+        </div>
+    </div>
+
+    <script>
+        function square(x) {
+            return x * x;
+        }
+
+        // luas persegi panjang
+        function rect_area(x, y) {
+            return x * y;
+        }
+
+        // luas segitiga
+        function triagle_area(x, y) {
+            return x * y / 2;
+        }
+
+        document.getElementById("square_btn").onclick = function () {
+            let x = document.getElementById("square_x").value;
+            document.getElementById("square_res").innerHTML = square(x)
+        }
+
+        document.getElementById("rect_btn").onclick = function () {
+            let x = document.getElementById("rect_x").value;
+            let y = document.getElementById("rect_y").value;
+            document.getElementById("rect_res").innerHTML = rect_area(x, y);
+        }
+
+        document.getElementById("triangle_btn").onclick = function () {
+            let x = document.getElementById("triangle_x").value;
+            let y = document.getElementById("triangle_y").value;
+            document.getElementById("triangle_res").innerHTML = triagle_area(x, y);
+        }
+
+        // print semuanya
+        console.log(square(x));
+        console.log(rect_area(x, y));
+        console.log(triagle_area(x, y));
+
+    </script>
+</body>
+
+</html>
