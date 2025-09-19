@@ -1,1 +1,3 @@
 # NF Academy Assignments
+
+- [Tugas 1](https://github.com/sahrija/nfa-assignments-js/tree/tugas-1)
