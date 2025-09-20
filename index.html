@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta nama="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <div style="overflow-x: auto;">
+        <table border="1" style="width: max-content;">
+            <thead>
+                <tr>
+                    <th>Nama</th>
+                    <th>Umur</th>
+                    <th>Jabatan</th>
+                    <th>Status Menikah</th>
+                    <th>Gaji Pokok</th>
+                    <th>Tunjangan Jabatan</th>
+                    <th>BPJS</th>
+                    <th>Tunjangan Keluarga</th>
+                    <th>Total Gaji</th>
+                </tr>
+            </thead>
+            <tbody id="employee">
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        let employees = [
+            {
+                nama: "Udin",
+                usia: 46,
+                jabatan: "Manager",
+                menikah: true,
+            },
+            {
+                nama: "Dudi",
+                usia: 27,
+                jabatan: "Assistant Manager",
+                menikah: false,
+            },
+            {
+                nama: "Rudi",
+                usia: 21,
+                jabatan: "Staff",
+                menikah: false,
+            },
+            {
+                nama: "Ridwan",
+                usia: 42,
+                jabatan: "Staff",
+                menikah: true,
+            }
+        ];
+
+        class Employee {
+            constructor(nama, usia, jabatan, menikah) {
+                this.nama = nama;
+                this.usia = usia;
+                this.jabatan = jabatan;
+                this.menikah = menikah;
+                this.gaji_pokok = this.getGajiPokok();
+                this.tunjangan_jabatan = this.getTunjanganJabatan();
+                this.bpjs = this.getBPJS();
+                this.tunjangan_keluarga = this.getTunjanganKeluarga();
+                this.total_gaji = this.getTotalGaji();
+            }
+
+            getGajiPokok() {
+                switch (this.jabatan) {
+                    case "Manager":
+                        return 15000000;
+                    case "Assistant Manager":
+                        return 10000000;
+                    case "Staff":
+                        return 5000000;
+                }
+            }
+
+            getTunjanganJabatan() {
+                return this.gaji_pokok * 0.15;
+            }
+
+            getBPJS() {
+                return this.gaji_pokok * 0.1;
+            }
+
+            getTunjanganKeluarga() {
+                return this.menikah ? this.gaji_pokok * 0.2 : 0;
+            }
+
+            getTotalGaji() {
+                return this.gaji_pokok + this.gaji_pokok + this.bpjs + this.tunjangan_jabatan + this.tunjangan_keluarga;
+            }
+        }
+
+        const employee_table = document.getElementById("employee");
+
+        employees.forEach((employee) => {
+            const newEmployee = new Employee(employee.nama, employee.usia, employee.jabatan, employee.menikah);
+            const { nama, usia, jabatan, menikah, gaji_pokok, tunjangan_jabatan, bpjs, tunjangan_keluarga, total_gaji } = newEmployee;
+            employee_table.innerHTML += `
+                <tr>
+                    <td>${nama}</td>
+                    <td>${usia}</td>
+                    <td>${jabatan}</td>
+                    <td>${menikah ? "Menikah" : "Belum Menikah"}</td>
+                    <td>Rp. ${gaji_pokok.toLocaleString("id-ID")}</td>
+                    <td>Rp. ${tunjangan_jabatan.toLocaleString("id-ID")}</td>
+                    <td>Rp. ${bpjs.toLocaleString("id-ID")}</td>
+                    <td>Rp. ${tunjangan_keluarga.toLocaleString("id-ID")}</td>
+                    <td>Rp. ${total_gaji.toLocaleString("id-ID")}</td>
+                </tr>
+            `
+        })
+    </script>
+</body>
+
+</html>
