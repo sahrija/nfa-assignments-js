@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nama</th>
+                <th>Harga</th>
+                <th>Stok</th>
+            </tr>
+        </thead>
+        <tbody id="produkToko">
+
+        </tbody>
+    </table>
+
+    <script>
+        let produkToko = [
+            { id: 1, nama: "Laptop", harga: 7000000, stok: 5 },
+            { id: 2, nama: "Mouse", harga: 200000, stok: 10 },
+            { id: 3, nama: "Keyboard", harga: 350000, stok: 7 }
+        ];
+
+        function tambahProduk(nama, harga, stok) {
+            produkToko.push({ id: produkToko.length + 1, nama: nama, harga: harga, stok: stok });
+            console.log("Tambah produk " + nama);
+        }
+
+        function hapusProduk(id) {
+            for (let i = 0; i < produkToko.length; i++) {
+                if (produkToko[i].id == id) {
+                    produkToko.splice(i, 1);
+                }
+            }
+            console.log("Hapus produk dengan id " + id);
+        }
+
+        function tampilkanProduk() {
+            console.table(produkToko)
+        }
+
+        tampilkanProduk();
+        tambahProduk("Monitor", 4000000, 3);
+        tampilkanProduk();
+        hapusProduk(2);
+        tampilkanProduk();
+    </script>
+</body>
+
+</html>
