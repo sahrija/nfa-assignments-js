@@ -1,0 +1,13 @@
+{
+  "name": "nfa-assignments",
+  "version": "1.0.0",
+  "description": "- [Tugas 1](https://github.com/sahrija/nfa-assignments-js/tree/tugas-1)\r - [Tugas 2](https://github.com/sahrija/nfa-assignments-js/tree/tugas-2)\r - [Tugas 3](https://github.com/sahrija/nfa-assignments-js/tree/tugas-3)",
+  "main": "main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module"
+}
