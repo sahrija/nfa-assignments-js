@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Manajemen Produk Toko Online</h1>
+
+    <form action="#" id="form">
+        <input type="text" id="name" required placeholder="Nama produk baru">
+        <input type="number" id="price" placeholder="Harga" value="0">
+        <button id="addBtn">Tambah Produk</button>
+    </form>
+    <button id="showBtn">Tampilkan Semua Produk</button>
+
+    <ul id="productList"></ul>
+
+    <script>
+        let products = [
+            { id: 1, nama: "Laptop", harga: 5000000 },
+        ];
+
+        function showProducts() {
+            const list = document.getElementById("productList");
+            list.innerHTML = "";
+
+            products.forEach((product, index) => {
+                const { nama, harga } = product;
+
+                const li = document.createElement("li");
+                li.textContent = `${index + 1}. ${nama} - Rp. ${harga.toLocaleString("id-ID")}`;
+
+                const btn = document.createElement("button");
+                btn.textContent = "Hapus";
+                btn.addEventListener("click", () => removeProduct(index));
+
+                li.appendChild(btn);
+                list.appendChild(li);
+            });
+        }
+
+        function addProduct(id, name, price) {
+            products = [...products, { id, nama: name, harga: price }];
+            showProducts();
+        }
+
+
+        function removeProduct(index) {
+            let confirmDelete = confirm("Apakah Anda yakin ingin menghapus produk ini?");
+
+            if (!confirmDelete) return;
+
+            const [deleted] = products.splice(index, 1);
+
+            showProducts();
+        }
+
+
+        document.getElementById("form").addEventListener("submit", (e) => {
+            const input_name = document.getElementById("name");
+            const input_price = document.getElementById("price");
+            const name = input_name.value.trim();
+            const price = parseInt(input_price.value.trim());
+            if (name) {
+                addProduct(products.length + 1, name, price);
+                input_name.value = "";
+                input_price.value = "";
+            } else {
+                alert("Masukkan nama produk terlebih dahulu!");
+            }
+            e.preventDefault();
+            console.log(e);
+        });
+
+        document.getElementById("showBtn").addEventListener("click", showProducts);
+
+        showProducts();
+    </script>
+</body>
+
+</html>
